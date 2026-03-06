@@ -1,0 +1,76 @@
+
+> activity-api@1.0.0 test
+> jest
+
+  console.error
+    Failed to process activity: Error: MQ Error
+        at Object.<anonymous> (C:\Users\hp\Documents\Event-Driven-User-Activity-Service\api\tests\activity.test.js:72:66)
+        at Promise.finally.completed (C:\Users\hp\Documents\Event-Driven-User-Activity-Service\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+        at new Promise (<anonymous>)
+        at callAsyncCircusFn (C:\Users\hp\Documents\Event-Driven-User-Activity-Service\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+        at _callCircusTest (C:\Users\hp\Documents\Event-Driven-User-Activity-Service\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+        at processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at _runTest (C:\Users\hp\Documents\Event-Driven-User-Activity-Service\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+        at C:\Users\hp\Documents\Event-Driven-User-Activity-Service\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+        at _runTestsForDescribeBlock (C:\Users\hp\Documents\Event-Driven-User-Activity-Service\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+        at _runTestsForDescribeBlock (C:\Users\hp\Documents\Event-Driven-User-Activity-Service\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at _runTestsForDescribeBlock (C:\Users\hp\Documents\Event-Driven-User-Activity-Service\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at run (C:\Users\hp\Documents\Event-Driven-User-Activity-Service\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+        at runAndTransformResultsToJestFormat (C:\Users\hp\Documents\Event-Driven-User-Activity-Service\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+        at jestAdapter (C:\Users\hp\Documents\Event-Driven-User-Activity-Service\node_modules\jest-circus\build\runner.js:101:19)
+        at runTestInternal (C:\Users\hp\Documents\Event-Driven-User-Activity-Service\node_modules\jest-runner\build\index.js:275:16)
+        at runTest (C:\Users\hp\Documents\Event-Driven-User-Activity-Service\node_modules\jest-runner\build\index.js:343:7)
+
+    [0m [90m 44 |[39m
+     [90m 45 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 46 |[39m         console[33m.[39merror([32m'Failed to process activity:'[39m[33m,[39m err)[33m;[39m
+     [90m    |[39m                 [31m[1m^[22m[39m
+     [90m 47 |[39m         [36mreturn[39m res[33m.[39mstatus([35m500[39m)[33m.[39mjson({
+     [90m 48 |[39m             error[33m:[39m [32m'Internal Server Error'[39m[33m,[39m
+     [90m 49 |[39m             message[33m:[39m [32m'An error occurred while processing the request'[39m[0m
+
+      at error (src/controllers/activityController.js:46:17)
+
+FAIL tests/activity.test.js
+  Activity API Endpoints
+    POST /api/v1/activities
+      × should return 202 Accepted for a valid payload (33 ms)
+      √ should return 400 Bad Request if userId is not a valid UUID (5 ms)
+      √ should return 400 Bad Request if a required field is missing (3 ms)
+      √ should return 500 if RabbitMQ publish fails (30 ms)
+
+  ● Activity API Endpoints › POST /api/v1/activities › should return 202 Accepted for a valid payload
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    - Expected
+    + Received
+
+    @@ -3,8 +3,8 @@
+        "payload": Object {
+          "browser": "Chrome",
+          "device": "desktop",
+          "ipAddress": "192.168.1.1",
+        },
+    -   "timestamp": "2023-10-27T10:00:00Z",
+    +   "timestamp": 2023-10-27T10:00:00.000Z,
+        "userId": "a1b2c3d4-e5f6-4890-a234-567890abcdef",
+      },
+
+    Number of calls: 1
+
+    [0m [90m 45 |[39m             })[33m;[39m
+     [90m 46 |[39m             expect(rabbitMQService[33m.[39mpublishMessage)[33m.[39mtoHaveBeenCalledTimes([35m1[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 47 |[39m             expect(rabbitMQService[33m.[39mpublishMessage)[33m.[39mtoHaveBeenCalledWith(validPayload)[33m;[39m
+     [90m    |[39m                                                    [31m[1m^[22m[39m
+     [90m 48 |[39m         })[33m;[39m
+     [90m 49 |[39m
+     [90m 50 |[39m         it([32m'should return 400 Bad Request if userId is not a valid UUID'[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.toHaveBeenCalledWith (tests/activity.test.js:47:52)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 3 passed, 4 total
+Snapshots:   0 total
+Time:        0.526 s, estimated 1 s
+Ran all test suites.

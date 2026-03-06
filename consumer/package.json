@@ -1,0 +1,18 @@
+{
+  "name": "activity-consumer",
+  "version": "1.0.0",
+  "description": "Background Worker for User Activity Events",
+  "main": "src/worker.js",
+  "scripts": {
+    "start": "node src/worker.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.3",
+    "mongoose": "^8.0.0",
+    "uuid": "^8.3.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
